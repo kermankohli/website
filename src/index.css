@@ -1,0 +1,575 @@
+:root {
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  font-size: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid #222;
+  padding: 0.25rem 0;
+  background: #000;
+}
+
+.ticker-track {
+  display: inline-flex;
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: #888;
+  padding: 0 0.5rem;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+body {
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  background: #0a0a0a;
+  color: #e0e0e0;
+}
+
+main {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 2rem 3rem;
+}
+
+small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-bottom: 0.35rem;
+}
+
+h1, h2 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.2rem;
+}
+
+p {
+  margin-bottom: 0.6rem;
+}
+
+/* ── Find Me ── */
+
+.findme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.findme-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  color: #e0e0e0;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.findme-item:hover {
+  color: #fff;
+  border-bottom-color: #444;
+}
+
+.findme-item svg {
+  flex-shrink: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 0.25rem 0;
+  display: flex;
+  align-items: center;
+}
+
+li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+a {
+  color: #e0e0e0;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+#map {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#map h2 {
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.map-stats-grid {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: #111;
+  border: 1px solid #222;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 5.5rem;
+}
+
+.stat-box-num {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+.stat-box-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: #666;
+}
+
+.stat-box-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #444;
+}
+
+.map-panel {
+  margin-top: 0.75rem;
+  border: 1px solid #222;
+}
+
+.map-panel .map-wrapper {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+.map-container {
+  width: 100%;
+  margin-top: 0;
+}
+
+.world-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-country {
+  fill: #1a1a1a;
+  stroke: #333;
+  stroke-width: 0.5;
+  transition: fill 0.2s;
+}
+
+.map-country:hover {
+  fill: #2a2a2a;
+}
+
+.map-country-visited {
+  fill: #1a4d2e;
+  stroke: #3a9d5a;
+}
+
+.map-country-visited:hover {
+  fill: #266b3e;
+}
+
+.map-country-lived {
+  fill: #1a3a5c;
+  stroke: #3a7bc8;
+}
+
+.map-country-lived:hover {
+  fill: #234d7a;
+}
+
+.map-panel .map-toolbar {
+  width: 100%;
+  background: #000;
+  border: none;
+  border-bottom: 1px solid #222;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-toolbar-status {
+  display: inline-block;
+}
+
+.map-toolbar-status.ready {
+  color: #555;
+}
+
+.map-toolbar-status.lived {
+  color: #3a7bc8;
+}
+
+.map-toolbar-status.visited {
+  color: #3a9d5a;
+}
+
+.map-toolbar-status.unvisited {
+  color: #888;
+}
+
+.map-marker {
+  cursor: pointer;
+}
+
+.map-dot {
+  fill: #fff;
+}
+
+.map-dot-lived {
+  fill: #3a7bc8;
+}
+
+.map-dot-visited {
+  fill: #3a9d5a;
+}
+
+.map-marker circle:first-of-type {
+  transition: r 0.2s;
+}
+
+.map-dot-pulse {
+  fill: #fff;
+  opacity: 0.5;
+}
+
+.map-dot-pulse.map-dot-lived {
+  fill: #3a7bc8;
+}
+
+.map-dot-pulse.map-dot-visited {
+  fill: #3a9d5a;
+}
+
+.map-tooltip-bg {
+  fill: #000;
+  stroke: #444;
+  stroke-width: 0.5;
+}
+
+.map-tooltip-text {
+  font-family: var(--font-mono);
+  font-size: 6px;
+  fill: #e0e0e0;
+}
+
+/* ── Writing ── */
+
+.writing-scroll {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a0a;
+}
+
+.writing-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.writing-scroll::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.writing-scroll::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.writing-card {
+  flex: 0 0 16rem;
+  background: #111;
+  border: 1px solid #222;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.writing-card:hover {
+  border-color: #444;
+  transform: translateY(-2px);
+}
+
+.writing-card-img {
+  width: 100%;
+  height: 8rem;
+  object-fit: cover;
+  display: block;
+}
+
+.writing-card-body {
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.writing-card-date {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: #666;
+}
+
+.writing-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  line-height: 1.3;
+}
+
+.writing-card-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #888;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.writing-card-text {
+  flex: 0 0 14rem;
+}
+
+.writing-card-text .writing-card-body {
+  padding: 0.75rem 0.85rem;
+  flex: 1;
+}
+
+.writing-card-excerpt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #555;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 0.15rem;
+}
+
+.writing-empty {
+  color: #555;
+  font-size: 0.75rem;
+  padding: 1rem 0;
+}
+
+/* ── Reading ── */
+
+.reading-card {
+  flex: 0 0 8rem;
+  background: #111;
+  border: 1px solid #222;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.reading-card:hover {
+  border-color: #444;
+  transform: translateY(-2px);
+}
+
+.reading-card-cover {
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  display: block;
+}
+
+.reading-card-body {
+  padding: 0.5rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.reading-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reading-card-author {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reading-card-rating {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #c48a4a;
+}
+
+/* ── GitHub ── */
+
+.github-stats {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.35rem;
+}
+
+.github-stat-total {
+  color: #9d4edd;
+  font-weight: 700;
+}
+
+.github-stat-sub {
+  color: #666;
+}
+
+.github-year-grid {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.github-link {
+  color: #3a7bc8;
+  text-decoration: none;
+}
+
+.github-link:hover {
+  text-decoration: underline;
+}
+
+.github-chart-wrapper {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: #333 #0a0a0a;
+}
+
+.github-chart-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.github-chart-wrapper::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.github-chart-wrapper::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.github-chart {
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+  display: block;
+}
+
+.github-bar {
+  fill: #4a2a6b;
+  transition: fill 0.2s;
+}
+
+.github-bar:hover {
+  fill: #9d4edd;
+}
+
+.github-bar-label {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  fill: #666;
+}
+
+.github-bar-count {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: #9d4edd;
+}
