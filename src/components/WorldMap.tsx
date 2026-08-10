@@ -1,15 +1,14 @@
-import { useState, useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { geoMercator, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import topology from 'world-atlas/countries-50m.json'
-import { PLACES, VISITED_COUNTRIES, LIVED_COUNTRIES, COUNTRY_STATS, continentOf } from '../constants'
+import { VISITED_COUNTRIES, LIVED_COUNTRIES, COUNTRY_STATS, continentOf } from '../constants'
 import StatBox from './StatBox'
 
 export default function WorldMap() {
-  const [hoveredPlace, setHoveredPlace] = useState<string | null>(null)
   const [hoveredCountry, setHoveredCountry] = useState<{ name: string; status: string | null } | null>(null)
 
-  const { paths, project } = useMemo(() => {
+  const { paths } = useMemo(() => {
     const width = 960
     const height = 500
     const scale = width / (2 * Math.PI)
@@ -41,7 +40,7 @@ export default function WorldMap() {
         }
       })
 
-    return { paths: countryPaths, project: projection }
+    return { paths: countryPaths }
   }, [])
 
   const width = 960
@@ -51,7 +50,7 @@ export default function WorldMap() {
     ? hoveredCountry.status
       ? `${hoveredCountry.name} | ${continentOf(hoveredCountry.name)} | ${hoveredCountry.status.toUpperCase()}`
       : `${hoveredCountry.name} | ${continentOf(hoveredCountry.name)} | UNVISITED`
-    : 'READY | HOVER A REGION OR CITY'
+    : 'READY | HOVER A REGION'
 
   return (
     <section id="map">
@@ -83,47 +82,6 @@ export default function WorldMap() {
                   />
                 ))}
               </g>
-              {PLACES.map((place) => {
-                const point = project(place.coordinates)
-                if (!point) return null
-                const [x, y] = point
-                const isHovered = hoveredPlace === place.city
-                return (
-                  <g
-                    key={place.city}
-                    className="map-marker"
-                    onMouseEnter={() => setHoveredPlace(place.city)}
-                    onMouseLeave={() => setHoveredPlace(null)}
-                  >
-                    <circle cx={x} cy={y} r={isHovered ? 3.5 : 2} className={`map-dot map-dot-${place.type}`} />
-                    <circle cx={x} cy={y} r={6} className={`map-dot-pulse map-dot-${place.type}`}>
-                      <animate attributeName="r" from="2" to="9" dur="2s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" from="0.5" to="0" dur="2s" repeatCount="indefinite" />
-                    </circle>
-                    {isHovered && (() => {
-                      const label = `${place.city} — ${place.type}`
-                      const w = label.length * 3.8 + 10
-                      const flip = x + 6 + w > width
-                      const rx = flip ? x - w - 6 : x + 6
-                      return (
-                        <g>
-                          <rect
-                            x={rx}
-                            y={y - 8}
-                            width={w}
-                            height={11}
-                            rx={1}
-                            className="map-tooltip-bg"
-                          />
-                          <text x={rx + 3} y={y} className="map-tooltip-text">
-                            {label}
-                          </text>
-                        </g>
-                      )
-                    })()}
-                  </g>
-                )
-              })}
             </svg>
           </div>
         </div>
