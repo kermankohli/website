@@ -10,7 +10,7 @@ export default function WorldMap() {
 
   const { paths } = useMemo(() => {
     const width = 960
-    const height = 500
+    const height = 380
     const scale = width / (2 * Math.PI)
     const projection = geoMercator()
       .scale(scale)
@@ -44,7 +44,7 @@ export default function WorldMap() {
   }, [])
 
   const width = 960
-  const height = 500
+  const height = 380
 
   const statusLabel = hoveredCountry
     ? hoveredCountry.status
@@ -72,9 +72,9 @@ export default function WorldMap() {
           <div className="map-container">
             <svg viewBox={`0 0 ${width} ${height}`} className="world-map">
               <g>
-                {paths.map((p: any) => (
+                {paths.map((p: any, i: number) => (
                   <path
-                    key={p.id}
+                    key={`${p.id ?? 'na'}-${i}`}
                     d={p.d}
                     className={`map-country${p.status ? ` map-country-${p.status}` : ''}`}
                     onMouseEnter={() => setHoveredCountry({ name: p.name, status: p.status })}

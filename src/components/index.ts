@@ -1,7 +1,5 @@
 export { default as StatBox } from './StatBox'
-export { default as Ticker } from './Ticker'
 export { default as About } from './About'
-export { default as FindMe } from './FindMe'
 export { default as Projects } from './Projects'
 export { default as Awards } from './Awards'
 export { default as Writing } from './Writing'

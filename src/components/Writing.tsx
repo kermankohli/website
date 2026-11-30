@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import posts from 'virtual:substack-posts'
+import SectionHeader from './SectionHeader'
 
 export interface SubstackPost {
   title: string
@@ -18,36 +19,45 @@ function formatDate(iso: string) {
 
 export default function Writing() {
   const parsedPosts = useMemo(() => posts as SubstackPost[], [])
+  const visible = parsedPosts.slice(0, 3)
 
   return (
     <section id="writing">
-      <h2>Writing</h2>
-      <div className="writing-scroll">
+      <SectionHeader title="Writing" sectionId="writing" />
+      <div className="post-list">
         {parsedPosts.length === 0 && (
           <p className="writing-empty">Failed to load posts.</p>
         )}
-        {parsedPosts.map((post) => (
+        {visible.map((post) => (
           <a
             key={post.url}
             href={post.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="writing-card writing-card-text"
+            className="post-row"
           >
-            <div className="writing-card-body">
-              <span className="writing-card-date">
-                {formatDate(post.date)} · {post.wordcount.toLocaleString()} words
-              </span>
-              <h3 className="writing-card-title">{post.title}</h3>
-              {post.subtitle && post.subtitle.trim() && (
-                <p className="writing-card-subtitle">{post.subtitle.trim()}</p>
+            <div className="post-row-main">
+              <h3 className="post-row-title">{post.title}</h3>
+              {(post.subtitle?.trim() || post.excerpt?.trim()) && (
+                <p className="post-row-desc">{post.subtitle?.trim() || post.excerpt?.trim()}</p>
               )}
-              {post.excerpt && post.excerpt.trim() && (
-                <p className="writing-card-excerpt">{post.excerpt.trim()}</p>
+            </div>
+            <div className="post-row-meta">
+              <span className="post-row-date">{formatDate(post.date)}</span>
+              {post.wordcount > 0 && (
+                <span className="post-row-words">{Math.max(1, Math.round(post.wordcount / 250))} min</span>
               )}
             </div>
           </a>
         ))}
+        <a
+          href="https://kermankohli.substack.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="post-more"
+        >
+          100+ more on Substack →
+        </a>
       </div>
     </section>
   )

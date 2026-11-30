@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import books from 'virtual:goodreads-books'
+import SectionHeader from './SectionHeader'
 
 export interface GoodreadsBook {
   title: string
@@ -14,8 +15,8 @@ export default function Reading() {
 
   return (
     <section id="reading">
-      <h2>Currently Reading</h2>
-      <div className="writing-scroll">
+      <SectionHeader title="Currently Reading" sectionId="reading" />
+      <div className="reading-scroll">
         {parsedBooks.length === 0 && (
           <p className="writing-empty">Failed to load books.</p>
         )}

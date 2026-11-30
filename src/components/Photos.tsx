@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import photos from 'virtual:flickr-photos'
+import SectionHeader from './SectionHeader'
 
 export interface FlickrPhoto {
   id: string
@@ -24,8 +25,8 @@ export default function Photos() {
 
   return (
     <section id="photos">
-      <h2>Photos</h2>
-      <div className="writing-scroll">
+      <SectionHeader title="Photos" sectionId="photos" />
+      <div className="photo-scroll">
         {parsedPhotos.length === 0 && (
           <p className="writing-empty">Failed to load photos.</p>
         )}
@@ -35,21 +36,21 @@ export default function Photos() {
             href={photo.flickr_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="writing-card"
+            className="photo-card"
           >
             {photo.url_m && (
               <img
-                src={photo.url_m}
+                src={photo.url_l || photo.url_m}
                 alt={photo.title}
-                className="writing-card-img"
+                className="photo-card-img"
                 loading="lazy"
               />
             )}
-            <div className="writing-card-body">
-              <span className="writing-card-date">
-                {formatDate(photo.date_taken)} · {photo.views} views
+            <div className="photo-card-body">
+              <span className="photo-card-date">
+                {formatDate(photo.date_taken)}{photo.views ? ` · ${photo.views} views` : ''}
               </span>
-              <h3 className="writing-card-title">{photo.title || 'Untitled'}</h3>
+              <h3 className="photo-card-title">{photo.title || 'Untitled'}</h3>
             </div>
           </a>
         ))}

@@ -5,26 +5,15 @@ export const PROFILE = {
   name: 'Kerman Kohli',
   bio: [
     'Started coding at the age of 12. Learned maths through counting coins.',
-    'Love operating at the intersection of technology and markets. Outside',
-    'of work I have many interests and hobbies. Currently run ',
-    { text: 'Routemesh', url: 'https://routeme.sh' },
-    ' and ',
-    { text: 'Silicon Frontier', url: 'https://www.siliconfrontier.com' },
-    '.',
-  ] as (string | { text: string; url: string })[],
+    'Love operating at the intersection of technology and markets.',
+  ] as (string | { text: string; url: string; icon?: string })[],
 }
 
-// ── Ticker ──
-
-export const TICKER_ITEMS = [
-  'LOCATION: $NY 🇺🇸',
-  '|',
-  'HOMETOWN: $NZ 🇳🇿',
-  '|',
-  'PREVIOUSLY: $SYD 🇦🇺',
-  '|',
-  'BORN: $CHD 🇮🇳',
-  '|',
+// Companies shown as Notion-style chips below the name
+export const CURRENT_COMPANIES = [
+  { text: 'ComputeMarket', url: 'https://computemarket.place', icon: '/favicons/computemarket.png' },
+  { text: 'RouteMesh', url: 'https://routeme.sh', icon: '/favicons/routemesh.png' },
+  { text: 'Silicon Frontier', url: 'https://silicon-frontier.com', icon: '/favicons/siliconfrontier.png' },
 ]
 
 // ── Social channels ──
@@ -33,20 +22,19 @@ export interface Channel {
   name: string
   url: string
   iconKey: string
+  /** Set when the channel has its own section on the page — its icon moves next to that section's title. */
+  sectionId?: string
 }
 
 export const CHANNELS: Channel[] = [
   { name: 'Twitter / X', url: 'https://x.com/kermankohli', iconKey: 'x' },
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/kermankohli', iconKey: 'linkedin' },
-  { name: 'Substack', url: 'https://kermankohli.substack.com', iconKey: 'substack' },
-  { name: 'Bloomberg (@kerman)', url: 'https://www.bloomberg.com', iconKey: 'bloomberg' },
-  { name: 'YouTube (DeFi Weekly)', url: 'https://www.youtube.com/@DeFiWeekly', iconKey: 'youtube' },
-  { name: 'Medium', url: 'https://kermankohli.medium.com', iconKey: 'medium' },
-  { name: 'Flickr', url: 'https://www.flickr.com/people/kermankohli', iconKey: 'flickr' },
-  { name: 'GitHub', url: 'https://github.com/kermankohli', iconKey: 'github' },
-  { name: 'Trakt', url: 'https://trakt.tv/users/kermankohli', iconKey: 'trakt' },
-  { name: 'SoundCloud', url: 'https://soundcloud.com/itskermn', iconKey: 'soundcloud' },
-  { name: 'Goodreads', url: 'https://www.goodreads.com/kerman', iconKey: 'goodreads' },
+  { name: 'Substack', url: 'https://kermankohli.substack.com', iconKey: 'substack', sectionId: 'writing' },
+  { name: 'YouTube (@kerman_crypto)', url: 'https://www.youtube.com/@kerman_crypto', iconKey: 'youtube' },
+  { name: 'Medium', url: 'https://kermankohli.medium.com', iconKey: 'medium', sectionId: 'writing' },
+  { name: 'Flickr', url: 'https://www.flickr.com/people/kermankohli', iconKey: 'flickr', sectionId: 'photos' },
+  { name: 'GitHub', url: 'https://github.com/kermankohli', iconKey: 'github', sectionId: 'github' },
+  { name: 'Goodreads', url: 'https://www.goodreads.com/kerman', iconKey: 'goodreads', sectionId: 'reading' },
 ]
 
 // ── Projects & companies ──

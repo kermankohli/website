@@ -5,7 +5,8 @@ import react from '@vitejs/plugin-react'
 // Fetches Substack posts at build time so they're baked into the bundle.
 // No CORS issues since the fetch runs server-side during `vite build` / `vite dev`.
 function substackPlugin(): Plugin {
-  const SUBSTACK_URL = 'https://kermankohli.substack.com/api/v1/archive?sort=new&offset=0&limit=20'
+  // Substack removed the `offset` param from the archive endpoint (400s on it now).
+  const SUBSTACK_URL = 'https://kermankohli.substack.com/api/v1/archive?sort=new&limit=20'
   const virtualId = 'virtual:substack-posts'
 
   let posts: any[] = []
@@ -13,7 +14,9 @@ function substackPlugin(): Plugin {
   async function fetchPosts() {
     try {
       const res = await fetch(SUBSTACK_URL)
-      const raw = await res.json() as any[]
+      // The archive endpoint now wraps results in { posts: [...] }.
+      const body = await res.json() as any
+      const raw: any[] = Array.isArray(body) ? body : (body.posts ?? [])
       posts = raw.map((p) => ({
         title: p.title,
         subtitle: p.subtitle ?? '',
@@ -48,8 +51,9 @@ function substackPlugin(): Plugin {
 }
 
 // Fetches Flickr public photos at build time.
+// Uses the public photos feed — flickr.people.getPublicPhotos on the REST API
+// now returns 502, but the feed endpoint still works and needs no API key.
 function flickrPlugin(): Plugin {
-  const FLICKR_API_KEY = '967eb5c8a58e4f6b19836c321e1a3d3f'
   const FLICKR_USER_ID = '149121560@N02'
   const virtualId = 'virtual:flickr-photos'
 
@@ -57,23 +61,27 @@ function flickrPlugin(): Plugin {
 
   async function fetchPhotos() {
     try {
-      const url = `https://api.flickr.com/services/rest/?method=flickr.people.getPublicPhotos` +
-        `&api_key=${FLICKR_API_KEY}&user_id=${FLICKR_USER_ID}` +
-        `&format=json&nojsoncallback=1&per_page=20` +
-        `&extras=url_m,url_l,date_taken,description,tags,views,o_dims`
+      const url = `https://www.flickr.com/services/feeds/photos_public.gne` +
+        `?id=${FLICKR_USER_ID}&format=json&nojsoncallback=1`
       const res = await fetch(url)
       const data = await res.json() as any
-      photos = (data.photos?.photo ?? []).map((p: any) => ({
-        id: p.id,
-        title: p.title,
-        description: p.description?._content ?? '',
-        url_m: p.url_m ?? '',
-        url_l: p.url_l ?? '',
-        date_taken: p.datetaken ?? '',
-        views: p.views ?? '0',
-        tags: p.tags ?? '',
-        flickr_url: `https://www.flickr.com/photos/${FLICKR_USER_ID}/${p.id}`,
-      }))
+      photos = (data.items ?? []).map((p: any) => {
+        const id = (p.link ?? '').match(/\/photos\/[\w@-]+\/(\d+)\/?$/)?.[1] ?? ''
+        const mediaM: string = p.media?.m ?? ''
+        // Derive the large (1024px) size from the medium URL — the feed only exposes _m.
+        const urlL = mediaM.replace(/_m\.jpg$/, '_b.jpg')
+        return {
+          id,
+          title: p.title ?? '',
+          description: '',
+          url_m: mediaM,
+          url_l: urlL,
+          date_taken: p.date_taken ?? '',
+          views: '',
+          tags: p.tags ?? '',
+          flickr_url: p.link ?? `https://www.flickr.com/photos/${FLICKR_USER_ID}/${id}`,
+        }
+      })
       console.log(`[flickr] Fetched ${photos.length} photos`)
     } catch (e) {
       console.error('[flickr] Failed to fetch photos:', e)
@@ -146,8 +154,10 @@ function githubPlugin(): Plugin {
   async function fetchContributions() {
     try {
       const currentYear = new Date().getFullYear()
+      // Account was created mid-2012; the contributions API serves data back that far.
+      const firstYear = 2012
       const yearsToFetch = []
-      for (let y = 2021; y <= currentYear; y++) yearsToFetch.push(y)
+      for (let y = firstYear; y <= currentYear; y++) yearsToFetch.push(y)
 
       const results = await Promise.all(yearsToFetch.map(fetchYear))
 
